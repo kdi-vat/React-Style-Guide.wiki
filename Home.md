@@ -14,7 +14,7 @@
   + [语句](#语句)
   + [逻辑与循环](#逻辑与循环)
   + [错误处理](#错误处理)
-* [组件及 JSX 书写规范](#组件及 JSX 书写规范)
+* [组件及 JSX 书写规范](#基本规范)
   + [基本规范](#基本规范)
   + [通用约束与建议](#通用约束与建议)
   + [其他](#基本规范)
@@ -760,12 +760,265 @@ class MyComponent extends Component {
 </Foo>
 ```
 
+#### 空格使用
+```
+// bad
+<Foo/>
+
+// very bad
+<Foo                 />
+
+// bad
+<Foo
+ />
+
+// good
+<Foo />
+```
+
+#### 属性书写
+```
+// bad
+<Foo
+  UserName='hello'
+  phone_number={12345678}
+/>
+
+// good
+<Foo
+  userName='hello'
+  phoneNumber={12345678}
+/>
+```
+
+#### JSX 与括号
+```
+// bad
+render () {
+  return <MyComponent className='long body' foo='bar'>
+           <MyChild />
+         </MyComponent>
+}
+
+// good
+render () {
+  return (
+    <MyComponent className='long body' foo='bar'>
+      <MyChild />
+    </MyComponent>
+  );
+}
+
+// good
+render () {
+  const body = <div>hello</div>
+  return <MyComponent>{body}</MyComponent>
+}
+```
+
+#### 标签
+> 当标签没有子元素时，始终时候自闭合标签
+```
+// bad
+<Foo className='stuff'></Foo>
+
+// good
+<Foo className='stuff' />
+```
+
+> 如果控件有多行属性，关闭标签要另起一行
+```
+// bad
+<Foo
+  bar='bar'
+  baz='baz' />
+
+// good
+<Foo
+  bar='bar'
+  baz='baz'
+/>
+```
+
+### 通用约束与建议
+
+#### 推荐使用对象解构的方式来使用 state、props
+```
+class MyComponent extends Component {
+  state = {
+    myTime: 12;
+  }
+  render () {
+    const { isEnable } = this.props;     // ✓ 正确
+    const { myTime } = this.state;       // ✓ 正确
+    return (
+      <View className='test'>
+        {isEnable && <Text className='test_text'>{myTime}</Text>}
+      </View>
+    )
+  }
+}
+```
+
+#### map 循环时请给元素加上 key 属性
+```
+list.map(item => {
+  return (
+    <View className='list_item' key={item.id}>{item.name}</View>
+  )
+})
+```
+
+#### 不要定义没有用到的 state
+```
+class MyComponent extends Component {
+  state = {
+    myTime: 12,
+    noUsed: true   // ✗ 没有用到
+  }
+  
+  render () {
+    const { myTime } = this.state;
+    return (
+      <View className='test'>
+        <Text className='test_text'>{myTime}</Text>
+      </View>
+    )
+  }
+}
+```
+
+#### 组件最好定义 defaultProps
+```
+class MyComponent extends Component {
+
+  static defaultProps = {
+    isEnable: true
+  }
+  
+  state = {
+    myTime: 12
+  }
+  
+  render () {
+    const { isEnable } = this.props;
+    const { myTime } = this.state;
+
+    return (
+      <View className='test'>
+        {isEnable && <Text className='test_text'>{myTime}</Text>}
+      </View>
+    )
+  }
+}
+```
+
+#### 值为 true 的属性可以省略书写值
+```
+<Hello personal />
+<Hello personal={false} />
+```
+
+#### JSX 属性或者表达式书写时需要注意空格
+```
+<Hello name={ firstname } />   // ✗ 错误
+<Hello name={ firstname} />   // ✗ 错误
+<Hello name={firstname } />   // ✗ 错误
+<Hello name={{ firstname: 'John', lastname: 'Doe' }} />      // ✓ 正确
+```
+
+#### 使用箭头函数来获取本地变量
+```
+function ItemList(props) {
+  return (
+    <ul>
+      {props.items.map((item, index) => (
+        <Item
+          key={item.key}
+          onClick={() => doSomethingWith(item.name, index)}
+        />
+      ))}
+    </ul>
+  );
+}
+```
+
+#### 如果state依赖props，在constructor中定义
+```
+class Bar extends Component {
+    constructor(props) {
+        super(props);   // must be called first
+        this.state = {
+            value: props.value,
+        };
+    }
+}
+```
+
+#### 不要使用 mixins
+Mixins 会增加隐式的依赖，导致命名冲突，并且会以雪球式增加复杂度。在大多数情况下Mixins可以被更好的方法替代，如：组件化，高阶组件，工具模块等。  
+See the [mixins considered harmful](https://facebook.github.io/react/blog/2016/07/13/mixins-considered-harmful.html) blog post for details of how to convert mixins to higher order components.
+
+#### React 组件生命周期
+```
+class Foo extends Component {
+    // Static properties
+    static defaultProps = {}
+
+    // The `constructor` method
+    constructor() {
+        super();
+    }
+
+    // Instance properties
+    state = { hi: 5}
+
+    // Flow `state` annotation
+    // NOTE: `state` is special. All other Flow annotations live below.
+    state: { hi: number }
+
+    // React lifecycle hooks.
+    // They should follow their chronological ordering:
+    // 1. componentWillMount
+    // 2. componentDidMount
+    // 3. componentWillReceiveProps
+    // 4. shouldComponentUpdate
+    // 5. componentWillUpdate
+    // 6. componentDidUpdate
+    // 7. componentWillUnmount
+    componentDidMount() { ... }
+
+    // All other Flow annotations
+    props: { ... }
+    someRandomData: string,
+
+    // All other instance methods
+    handleClick = (e) => { ... }
+
+    // Finally, the render method
+    render() { ... }
+}
+```
+
+#### 无状态组件
+> 编写组件优先考虑无状态组件（函数式组件）
+```
+import React from 'react';
+
+const propTypes = { message: React.PropTypes.string };
+
+export default function Foo({ message }) {
+    return <div>Foo {message}</div>;
+}
+```
+
+#### render 方法必须有返回值
 
 
-
-
-
-
+### 其他
+* 参考
++ [https://github.com/Khan/style-guides/blob/master/style/react.md](https://github.com/Khan/style-guides/blob/master/style/react.md)
++ [https://github.com/wyh2020/React-Style-Guide/edit/master/README.md](https://github.com/wyh2020/React-Style-Guide/edit/master/README.md)
 
 
 
