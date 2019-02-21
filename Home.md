@@ -14,11 +14,11 @@
   + [语句](#语句)
   + [逻辑与循环](#逻辑与循环)
   + [错误处理](#错误处理)
-* [组件及 JSX 书写规范]
-  + [基本书写]
-  + [通用约束与建议]
-  + [其他]
-* [JavaScript 书写规范]
+* [组件及 JSX 书写规范](#组件及 JSX 书写规范)
+  + [基本规范](#基本规范)
+  + [通用约束与建议](#通用约束与建议)
+  + [其他](#基本规范)
+
 
 ## JavaScript 书写规范
 ### 基本书写
@@ -680,14 +680,85 @@ run(function (err) {
 })
 ```
 
+#### catch 中不要对错误重新赋值
+```
+try {
+  // ...
+} catch (e) {
+  e = 'new value';             // ✗ 错误
+}
+ 
+try {
+  // ...
+} catch (e) {
+  const newVal = 'new value';  // ✓ 正确
+}
+```
 
+#### 用 throw 抛错时，抛出 Error 对象而不是字符串
+```
+throw 'error';               // ✗ 错误
+throw new Error('error');    // ✓ 正确
+```
 
+#### finally 代码块中不要再改变程序执行流程
+```
+try {
+  // ...
+} catch (e) {
+  // ...
+} finally {
+  return 42;     // ✗ 错误
+}
+```
 
+#### 使用 Promise 一定要捕捉错误
+```
+asyncTask('google.com').catch(err => console.log(err));   // ✓ 正确
+```
 
+## 组件及 JSX 书写规范
 
+### 基本规范
 
+#### 单引号
+> JSX 属性均使用单引号
+```
+class MyComponent extends Component {
+  render () {
+    return (
+      <View className='test'>                     // ✓ 正确
+        <Text className="test_text">12</Text>     // ✗ 错误
+      </View>
+    )
+  }
+}
+```
 
+#### 对齐方式
+> 多个属性，多行书写，每个属性占用一行，标签结束另起一行
+```
+//bad
+<Foo superLongParam='bar'
+     anotherSuperLongParam='baz' />
 
+// good
+<Foo
+  superLongParam='bar'
+  anotherSuperLongParam='baz'
+/>
+
+// 如果组件的属性可以放在一行就保持在当前一行中
+<Foo bar='bar' />
+
+// 多行属性采用缩进
+<Foo
+  superLongParam='bar'
+  anotherSuperLongParam='baz'
+>
+  <Quux />
+</Foo>
+```
 
 
 
