@@ -17,7 +17,7 @@
 * [组件及 JSX 书写规范](#基本规范)
   + [基本规范](#基本规范)
   + [通用约束与建议](#通用约束与建议)
-  + [其他](#基本规范)
+  + [其他](#其他)
 
 
 ## JavaScript 书写规范
@@ -943,7 +943,7 @@ function ItemList(props) {
 }
 ```
 
-#### 如果state依赖props，在constructor中定义
+#### 如果 state 依赖 props，在 constructor 中定义
 ```
 class Bar extends Component {
     constructor(props) {
@@ -959,7 +959,7 @@ class Bar extends Component {
 Mixins 会增加隐式的依赖，导致命名冲突，并且会以雪球式增加复杂度。在大多数情况下Mixins可以被更好的方法替代，如：组件化，高阶组件，工具模块等。  
 See the [mixins considered harmful](https://facebook.github.io/react/blog/2016/07/13/mixins-considered-harmful.html) blog post for details of how to convert mixins to higher order components.
 
-#### React 组件生命周期
+#### React 组件生命周期顺序
 ```
 class Foo extends Component {
     // Static properties
@@ -1016,7 +1016,7 @@ export default function Foo({ message }) {
 
 
 ### 其他
-* 参考
+
 + [https://github.com/Khan/style-guides/blob/master/style/react.md](https://github.com/Khan/style-guides/blob/master/style/react.md)
 + [https://github.com/wyh2020/React-Style-Guide/edit/master/README.md](https://github.com/wyh2020/React-Style-Guide/edit/master/README.md)
 
