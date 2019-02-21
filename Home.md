@@ -36,8 +36,8 @@ function hello (name) {
 
 #### 除了缩进，不要使用多个空格
 ```
-const id =    1234    // ✗ 错误
-const id = 1234       // ✓ 正确
+const id =    1234;    // ✗ 错误
+const id = 1234;       // ✓ 正确
 ```
 
 #### 在句末保留分号
@@ -48,23 +48,23 @@ const a = 'a'  // ✗ 错误
 
 #### 字符串统一使用单引号
 ```
-console.log('hello there')
+console.log('hello there');
 // 如果遇到需要转义的情况，请按如下三种写法书写
-const x = 'hello "world"'
-const y = 'hello \'world\''
-const z = `hello 'world'`
+const x = 'hello "world"';
+const y = 'hello \'world\'';
+const z = `hello 'world'`;
 ```
 
 #### 代码块中避免多余留白
 ```
 if (user) {
                             // ✗ 错误
-  const name = getName()
+  const name = getName();
  
 }
  
 if (user) {
-  const name = getName()    // ✓ 正确
+  const name = getName();   // ✓ 正确
 }
 ```
 
@@ -130,37 +130,37 @@ typeof !admin        // ✓ 正确
 
 #### 模板字符串中变量前后不加空格
 ```
-const message = `Hello, ${ name }`    // ✗ 错误
-const message = `Hello, ${name}`      // ✓ 正确
+const message = `Hello, ${ name }`;    // ✗ 错误
+const message = `Hello, ${name}`;      // ✓ 正确
 ```
 
 #### 逗号后面加空格
 ```
 // ✓ 正确
-const list = [1, 2, 3, 4]
+const list = [1, 2, 3, 4];
 function greet (name, options) { ... }
 ```
 ```
 // ✗ 错误
-const list = [1,2,3,4]
+const list = [1,2,3,4];
 function greet (name,options) { ... }
 ```
 
 #### 不允许有连续多行空行
 ```
 // ✓ 正确
-const value = 'hello world'
-console.log(value)
+const value = 'hello world';
+console.log(value);
 ```
 
 ```
 // ✓ 正确
 // ✗ 错误
-const value = 'hello world'
+const value = 'hello world';
 
 
 
-console.log(value)
+console.log(value);
 ```
 
 #### 单行代码块两边加空格
@@ -175,37 +175,37 @@ if (condition) { return true }  // ✓ 正确
 const obj = {
   foo: 'foo'
   ,bar: 'bar'   // ✗ 错误
-}
+};
 
 const obj = {
   foo: 'foo',
   bar: 'bar'   // ✓ 正确
-}
+};
 ```
 
 #### 点号操作符须与属性需在同一行
 ```
-console.log('hello')  // ✓ 正确
+console.log('hello');  // ✓ 正确
 
 console.
-  log('hello')  // ✗ 错误
+  log('hello');  // ✗ 错误
 
 console
-  .log('hello') // ✓ 正确
+  .log('hello'); // ✓ 正确
 ```
 
 #### 函数调用时标识符与括号间不留间隔
 ```
-console.log ('hello') // ✗ 错误
-console.log('hello')  // ✓ 正确
+console.log ('hello'); // ✗ 错误
+console.log('hello');  // ✓ 正确
 ```
 
 #### 键值对当中冒号与值之间要留空白
 ```
-const obj = { 'key' : 'value' }    // ✗ 错误
-const obj = { 'key' :'value' }     // ✗ 错误
-const obj = { 'key':'value' }      // ✗ 错误
-const obj = { 'key': 'value' }     // ✓ 正确
+const obj = { 'key' : 'value' };    // ✗ 错误
+const obj = { 'key' :'value' };     // ✗ 错误
+const obj = { 'key':'value' };      // ✗ 错误
+const obj = { 'key': 'value' };     // ✓ 正确
 ```
 
 ### 变量定义
@@ -213,18 +213,179 @@ const obj = { 'key': 'value' }     // ✓ 正确
 #### 使用 const/let 定义变量
 > 当前作用域不需要改变的变量使用 const，反之则使用 let
 ```
-const a = 'a'
-a = 'b'   // ✗ 错误，请使用 let 定义
+const a = 'a';
+a = 'b';   // ✗ 错误，请使用 let 定义
 
-let test = 'test'
+let test = 'test';
 
-var noVar = 'hello, world'   // ✗ 错误，请使用 const/let 定义变量
+var noVar = 'hello, world';   // ✗ 错误，请使用 const/let 定义变量
 ```
 
+#### 每个 const/let 关键字单独声明一个变量
+```
+// ✓ 正确
+const silent = true;
+let verbose = true;
+ 
+// ✗ 错误
+const silent = true, verbose = true;
+ 
+// ✗ 错误
+let silent = true,
+    verbose = true;
+```
 
+#### 不要重复声明变量
+```
+let name = 'John';
+let name = 'Jane';     // ✗ 错误
+ 
+let name = 'John';
+name = 'Jane';         // ✓ 正确
+```
 
+#### 不要使用 undefined 来初始化变量
+```
+let name = undefined;    // ✗ 错误
+ 
+let name;
+name = 'value';          // ✓ 正确
+```
 
+#### 对于变量和函数名统一使用驼峰命名法
+```
+function my_function () { }    // ✗ 错误
+function myFunction () { }     // ✓ 正确
 
+const my_var = 'hello';           // ✗ 错误
+const myVar = 'hello';            // ✓ 正确
+```
+
+#### 不要定义未使用的变量
+```
+function myFunction () {
+  const result = something()   // ✗ 错误
+}
+```
+
+#### 避免将变量赋值给自己
+```
+name = name   // ✗ 错误
+```
+
+### 基本类型
+
+#### 字符串拼接操作符 (Infix operators) 之间要留空格
+```
+// ✓ 正确
+const x = 2;
+const message = 'hello, ' + name + '!';
+```
+
+```
+// ✗ 错误
+const x=2;
+const message = 'hello, '+name+'!';
+```
+
+#### 不要使用多行字符串
+```
+const message = 'Hello \
+                 world';     // ✗ 错误
+```
+
+#### 检查 NaN 的正确姿势是使用 isNaN()
+```
+if (price === NaN) { }      // ✗ 错误
+if (isNaN(price)) { }       // ✓ 正确
+```
+
+#### 用合法的字符串跟 typeof 进行比较操作
+```
+typeof name === undefined;       // ✗ 错误
+typeof name === 'undefined';     // ✓ 正确
+```
+
+### 对象与数组
+
+#### 对象中定义了存值器，一定要对应的定义取值器
+```
+const person = {
+  set name (value) {    // ✗ 错误
+    this._name = value
+  }
+};
+ 
+const person = {
+  set name (value) {
+    this._name = value
+  },
+  get name () {         // ✓ 正确
+    return this._name
+  }
+};
+```
+
+#### 使用数组字面量而不是构造器
+```
+const nums = new Array(1, 2, 3);   // ✗ 错误
+const nums = [1, 2, 3];            // ✓ 正确
+```
+
+#### 不要解构空值
+```
+const { a: {} } = foo;         // ✗ 错误
+const { a: { b } } = foo;      // ✓ 正确
+```
+
+#### 对象字面量中不要定义重复的属性
+```
+const user = {
+  name: 'Jane Doe',
+  name: 'John Doe'    // ✗ 错误
+}
+```
+
+#### 不要扩展原生对象
+```
+Object.prototype.age = 21     // ✗ 错误
+```
+
+#### 外部变量不要与对象属性重名
+```
+let score = 100;
+function game () {
+  score: while (true) {      // ✗ 错误
+    score -= 10
+    if (score > 0) continue score
+    break
+  }
+}
+```
+
+#### 对象属性换行时注意统一代码风格
+```
+const user = {
+  name: 'Jane Doe', age: 30,
+  username: 'jdoe86'            // ✗ 错误
+}
+ 
+const user = { name: 'Jane Doe', age: 30, username: 'jdoe86' }    // ✓ 正确
+ 
+const user = {
+  name: 'Jane Doe',
+  age: 30,
+  username: 'jdoe86'
+}
+```
+
+#### 避免使用不必要的计算值作对象属性
+```
+const user = { ['name']: 'John Doe' }   // ✗ 错误
+const user = { name: 'John Doe' }       // ✓ 正确
+```
+
+### 函数
 
 
 
